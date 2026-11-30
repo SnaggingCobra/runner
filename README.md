@@ -1,36 +1,47 @@
+
 # Batti
 
-Batti is a small survival game that runs in your browser. Pick up batteries to build your score, keep moving when enemies close in, and see how long you can stay alive. It starts quietly, but collecting batteries makes the chase harder.
+Batti is a browser based game which involves a player gathering batteries. The player must also evade oncoming enemies. Although initially the game is not very fast, as your score increases so does the speed of the enemies and more of them will start to pursue you.
 
-## Play
- Open : [snaggingcobra.github.io/runner](https://snaggingcobra.github.io/runner/).
+Play: https://snaggingcobra.github.io/runner/
 
-To run it locally, download or clone this project and open `index.html` in a browser. There’s no build step or package install.
+## Screenshots
+
+### Main Menu
+![Main Menu](menu.png)
+
+### Gameplay
+![Gameplay](gameplay.png)
+
+## Gameplay
+
+Your goal is to gather batteries, however you must avoid being tagged by enemies. You receive one point per battery and begin with 3 lives.
+
+If tagged, you will Lose a life and return to your initial location. As you continue to collect batteries, the game becomes harder as both the speed of the enemies and their number (an extra is introduced every 15 batteries collected) increases.
+
+Furthermore, there is also a small variation in the way in which each enemy moves, so that they do not all track you in precisely the same manner.
 
 ## Controls
 
 | Key | Action |
-| --- | --- |
-| **WASD** or **Arrow keys** | Move |
-| **P** or **Escape** | Pause or resume |
-| **R** | Restart after game over |
+|---|---|
+| W, A, S, D | Move |
+| Arrow Keys | Move |
+| P or Escape | Pause / Resume |
+| R | Restart after game over |
 
-Use the **Sound On/Off** button in the top-right corner to mute or unmute the audio.
+There is also a Sound On/Off button in the top-right corner to toggle the game sounds.
 
-## How a run works
+## Running the Game Locally
 
-Each battery is worth one point. You start with three lives; when an enemy catches you, you lose a life and return to your starting spot. Enemies get faster as your score grows, and another one joins the chase every 15 batteries. The different enemy types move a little differently, so they don’t all follow the same path.
+You can run Batti locally without installing any dependencies or setting up a development environment.
 
-## Screenshots
+## Development
 
-![Batti's main menu](menu.png)
+The game has been produced using HTML, CSS and JavaScript. The HTML and CSS specify the layout and styling and the JavaScript includes the functionality such as player controls, gathering batteries, collision detection, a scoring system and enemy control.
 
-![A moment from a Batti run](gameplay.png)
+Images representing both the player and enemy as well as sounds and other media are imported from files that are part of the repository. No game engine or extra software is necessary.
 
-## How it’s made
+## AI Usage
 
-Batti is built with plain HTML, CSS, and JavaScript. The game itself is drawn on an HTML canvas; the character and enemy artwork, effects, and audio are loaded from the image and sound files in this repository. There’s no game engine or external runtime dependency.
-
-## AI use
-
-I used AI as a coding assistant while working on enemy movement, including the orbiting and spacing behavior, and when investigating bugs and implementation questions. 
+I also used AI in my development. This proved to be especially useful for behaviours such as orbiting and separation. Furthermore, it was of great use for my debugging process and in coming up with ways to solve problems.
