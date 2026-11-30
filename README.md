@@ -3,8 +3,7 @@
 Batti is a small survival game that runs in your browser. Pick up batteries to build your score, keep moving when enemies close in, and see how long you can stay alive. It starts quietly, but collecting batteries makes the chase harder.
 
 ## Play
-
-Play the game in your browser: [snaggingcobra.github.io/runner](https://snaggingcobra.github.io/runner/).
+ Open : [snaggingcobra.github.io/runner](https://snaggingcobra.github.io/runner/).
 
 To run it locally, download or clone this project and open `index.html` in a browser. There’s no build step or package install.
 
@@ -24,9 +23,9 @@ Each battery is worth one point. You start with three lives; when an enemy catch
 
 ## Screenshots
 
-![Batti's main menu](screenshot-menu.png)
+![Batti's main menu](menu.png)
 
-![A moment from a Batti run](screenshot-gameplay.png)
+![A moment from a Batti run](gameplay.png)
 
 ## How it’s made
 
@@ -34,4 +33,4 @@ Batti is built with plain HTML, CSS, and JavaScript. The game itself is drawn on
 
 ## AI use
 
-I used AI as a coding assistant while working on enemy movement, including the orbiting and spacing behavior, and when investigating bugs and implementation questions. I made the decisions about what to keep and how the game should play.
+I used AI as a coding assistant while working on enemy movement, including the orbiting and spacing behavior, and when investigating bugs and implementation questions. 
