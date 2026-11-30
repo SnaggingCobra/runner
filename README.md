@@ -1,32 +1,37 @@
-# About 
+# Batti
 
-Batti is a small browser survival game where your goal is simple: collect batteries, avoid enemies, and survive for as long as possible.
-The more batteries you collect, the harder the game gets. 
+Batti is a small survival game that runs in your browser. Pick up batteries to build your score, keep moving when enemies close in, and see how long you can stay alive. It starts quietly, but collecting batteries makes the chase harder.
 
 ## Play
-(https://snaggingcobra.github.io/runner/)
 
-or You can also download the project and open index.html in your browser.
+Play the game in your browser: [snaggingcobra.github.io/runner](https://snaggingcobra.github.io/runner/).
+
+To run it locally, download or clone this project and open `index.html` in a browser. There’s no build step or package install.
 
 ## Controls
 
-- **WASD / Arrow Keys** – Move around
-- **P** – Pause or resume
-- **R** – Restart after game over
+| Key | Action |
+| --- | --- |
+| **WASD** or **Arrow keys** | Move |
+| **P** or **Escape** | Pause or resume |
+| **R** | Restart after game over |
 
-## How It Works
+Use the **Sound On/Off** button in the top-right corner to mute or unmute the audio.
 
-- Collecting a battery gives you 1 point.
-- Enemies get faster as your score increases.
-- A new enemy spawns every 15 batteries.
-- Enemies chase the player but approach from different directions.
-- You start with 3 lives. Getting hit costs one life and sends you back to your starting position.
-- The goal is to get the highest score you can
+## How a run works
 
-## AI Usage
+Each battery is worth one point. You start with three lives; when an enemy catches you, you lose a life and return to your starting spot. Enemies get faster as your score grows, and another one joins the chase every 15 batteries. The different enemy types move a little differently, so they don’t all follow the same path.
 
-I used AI as a helping tool during development, mainly for some of the more challenging parts of the game.
+## Screenshots
 
-AI Helped work through the enemy chasing and movement logic
-Assisted with implementing orbiting movement and separation between enemies so they don't all follow the exact same path.
-i have Used AI to identify and fix bugs and work through some implementation issues.
+![Batti's main menu](screenshot-menu.png)
+
+![A moment from a Batti run](screenshot-gameplay.png)
+
+## How it’s made
+
+Batti is built with plain HTML, CSS, and JavaScript. The game itself is drawn on an HTML canvas; the character and enemy artwork, effects, and audio are loaded from the image and sound files in this repository. There’s no game engine or external runtime dependency.
+
+## AI use
+
+I used AI as a coding assistant while working on enemy movement, including the orbiting and spacing behavior, and when investigating bugs and implementation questions. I made the decisions about what to keep and how the game should play.
