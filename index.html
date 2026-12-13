@@ -19,30 +19,14 @@
 
         <main>
             <section class="menu" id="main-menu" aria-labelledby="menu-title">
-                <div class="hero-art" aria-hidden="true">
-                    <img class="hero-runner" src="runner.png" alt="">
-                    <img class="hero-battery" src="battery.png" alt="">
-                    <span class="art-caption">battery: mostly full</span>
+                <p class="eyebrow">A tiny survival game</p>
+                <h1 class="title" id="menu-title">Batti<span>!</span></h1>
+                <p class="subtitle">Collect batteries. Dodge the chasers.</p>
+                <div class="actions">
+                    <button class="btn btn-primary" id="play-button" type="button" disabled>Play</button>
+                    <button class="btn btn-secondary" id="how-to-play-button" type="button">How to play</button>
                 </div>
-
-                <div class="menu-copy">
-                    <p class="eyebrow">a tiny arcade game about staying charged</p>
-                    <h1 class="title" id="menu-title">Batti<span>!</span></h1>
-                    <p class="subtitle">Collect batteries. Dodge the chasers.<br>Try not to get bonked.</p>
-
-                    <div class="actions">
-                        <button class="btn btn-primary" id="play-button" type="button" disabled>Play</button>
-                        <button class="btn btn-secondary" id="how-to-play-button" type="button">How to play</button>
-                    </div>
-
-                    <div class="score-card">
-                        <span class="score-star" aria-hidden="true">★</span>
-                        <span class="score-label">Best run</span>
-                        <strong id="menu-high-score">000</strong>
-                        <span class="score-unit">cells</span>
-                    </div>
-                </div>
-                <p class="menu-footer">Move with <span>WASD</span> or the arrow keys <i aria-hidden="true">·</i> <span>P</span> to pause</p>
+                <p class="best-score">Best score <strong id="menu-high-score">000</strong></p>
             </section>
 
             <section class="game-screen" id="game-screen" aria-label="Batti game" hidden>

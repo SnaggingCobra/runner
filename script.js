@@ -652,12 +652,6 @@ function gameLoop() {
 Promise.all(
   Object.entries(assetPaths).map(([name, path]) => loadAsset(name, path))
 ).then(() => {
-  if (assets.player instanceof HTMLCanvasElement) {
-    document.querySelector(".hero-runner").src = assets.player.toDataURL();
-  }
-  if (assets.battery instanceof HTMLCanvasElement) {
-    document.querySelector(".hero-battery").src = assets.battery.toDataURL();
-  }
   updateMenuHighScore();
   playButton.disabled = false;
   spawnBattery();
