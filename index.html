@@ -3,95 +3,59 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#171b18">
+    <meta name="theme-color" content="#121417">
     <title>Batti</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
-    <main class="arcade-shell">
-        <header class="top-bar">
-            <a class="brand-lockup" href="#main-menu" aria-label="Batti main menu">
-                <span>Batti</span>
-            </a>
-            <button class="sound-toggle" id="sound-toggle" type="button" aria-pressed="false" aria-label="Mute sound">
+    <div class="container">
+        <header class="header">
+            <a class="brand" href="#main-menu">Batti</a>
+            <button class="sound-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Mute sound">
                 SOUND ON
             </button>
         </header>
 
-        <section class="menu-screen" id="main-menu" aria-labelledby="menu-title">
-            <div class="menu-content">
-                <div class="menu-copy">
-                    <p class="eyebrow"> a tiny survival game</p>
-                    <h1 class="game-logo" id="menu-title">BATTI</h1>
-                    <p class="menu-subtitle">Keep moving.<br>Keep glowing.</p>
-                    <p class="menu-description">Pick up batteries, dodge anything that follows you, and see how long you can last.</p>
+        <main>
+            <section class="menu" id="main-menu" aria-labelledby="menu-title">
+                <h1 class="title" id="menu-title">Batti</h1>
+                <p class="subtitle">Collect batteries and avoid enemies.</p>
 
-                    <div class="menu-actions">
-                        <button class="button button-primary" id="play-button" type="button" disabled>
-                            <span class="play-glyph" aria-hidden="true"></span>
-                            PLAY
-                        </button>
-                        <button class="button button-secondary" id="how-to-play-button" type="button">
-                            HOW TO PLAY
-                        </button>
-                    </div>
-
-                    <div class="record-display">
-                        <span class="record-label"> HIGH SCORE</span>
-                        <div class="record-value">
-                            <strong id="menu-high-score">000</strong>
-                            <span>batteries found</span>
-                        </div>
-                    </div>
+                <div class="actions">
+                    <button class="btn btn-primary" id="play-button" type="button" disabled>Play</button>
+                    <button class="btn btn-secondary" id="how-to-play-button" type="button">How to Play</button>
                 </div>
 
-                <aside class="menu-note" aria-label="Game tip">
-                    <p class="menu-note-label">A small survival game</p>
-                    <p>Grab the battery.<br>Don't get caught.</p>
-                    <span>WASD or arrow keys</span>
-                </aside>
-            </div>
-        </section>
+                <div class="high-score">
+                    High Score: <strong id="menu-high-score">000</strong>
+                </div>
+            </section>
 
-        <section class="game-screen" id="game-screen" aria-label="Batti game" hidden>
-            <div class="game-heading">
-                <span>BATTI <span class="brand-divider">
-                <span>MOVE: WASD <span class="brand-divider">OR</span> ARROWS</span>
-            </div>
-            <canvas id="game" width="800" height="500" aria-label="Game area"></canvas>
-            <p class="game-note">COLLECT BATTERIES. DODGE THE ENEMY. PRESS R TO RESTART AFTER GAME OVER.</p>
-        </section>
-    </main>
+            <section class="game-screen" id="game-screen" aria-label="Batti game" hidden>
+                <div class="game-bar">
+                    <span>Batti</span>
+                    <span>Move: WASD or Arrows · Pause: P</span>
+                </div>
+                <canvas id="game" width="800" height="500" aria-label="Game area"></canvas>
+                <p class="game-hint">Press R to restart after game over.</p>
+            </section>
+        </main>
+    </div>
 
-    <dialog class="how-dialog" id="how-to-play-dialog" aria-labelledby="dialog-title">
-        <div class="dialog-frame">
-            <div class="dialog-topline">
-                <span>FIELD GUIDE</span>
-                <button class="dialog-close" id="close-how-to-play" type="button" aria-label="Close how to play">X</button>
-            </div>
-            <h2 id="dialog-title">HOW TO PLAY</h2>
-            <p class="dialog-intro">Keep your charge up and stay one step ahead.</p>
-            <ul class="instruction-list">
-                <li><span class="instruction-key">MOVE</span><span>WASD or arrow keys</span></li>
-                <li><span class="instruction-key">COLLECT</span><span>Grab batteries to score</span></li>
-                <li><span class="instruction-key">SURVIVE</span><span>Evade enemies; more arrive as your score grows</span></li>
-                <li><span class="instruction-key">RESTART</span><span>Press R after game over</span></li>
-            </ul>
-            
-            <button class="button button-primary dialog-play" id="dialog-play-button" type="button">
-
-                <span class="play-glyph" aria-hidden="true"></span>
-
-                LET'S PLAY
-
-            </button>
-
+    <dialog class="dialog" id="how-to-play-dialog" aria-labelledby="dialog-title">
+        <div class="dialog-header">
+            <h2 id="dialog-title">How to Play</h2>
+            <button class="close-btn" id="close-how-to-play" type="button" aria-label="Close">×</button>
         </div>
-
+        <ul class="rules">
+            <li><strong>Move:</strong> WASD or arrow keys</li>
+            <li><strong>Collect:</strong> Grab batteries to score</li>
+            <li><strong>Survive:</strong> Avoid enemies; more spawn as your score grows</li>
+            <li><strong>Pause / Restart:</strong> P to pause, R to restart after game over</li>
+        </ul>
+        <button class="btn btn-primary dialog-play" id="dialog-play-button" type="button">Play</button>
     </dialog>
 
     <script src="script.js"></script>
-
 </body>
-
 </html>
