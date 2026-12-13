@@ -1,36 +1,26 @@
 # Batti
 
-Batti is a small survival game that runs in your browser. Pick up batteries to build your score, keep moving when enemies close in, and see how long you can stay alive. It starts quietly, but collecting batteries makes the chase harder.
+A small browser survival game. Grab batteries to score points and dodge the enemies chasing you.
 
-## Play
- Open : [snaggingcobra.github.io/runner](https://snaggingcobra.github.io/runner/).
-
-To run it locally, download or clone this project and open `index.html` in a browser. There’s no build step or package install.
-
-## Controls
-
-| Key | Action |
-| --- | --- |
-| **WASD** or **Arrow keys** | Move |
-| **P** or **Escape** | Pause or resume |
-| **R** | Restart after game over |
-
-Use the **Sound On/Off** button in the top-right corner to mute or unmute the audio.
-
-## How a run works
-
-Each battery is worth one point. You start with three lives; when an enemy catches you, you lose a life and return to your starting spot. Enemies get faster as your score grows, and another one joins the chase every 15 batteries. The different enemy types move a little differently, so they don’t all follow the same path.
+Play it here: [snaggingcobra.github.io/runner](https://snaggingcobra.github.io/runner/)
 
 ## Screenshots
 
-![Batti's main menu](menu.png)
+![Main menu](menu.png)
 
-![A moment from a Batti run](gameplay.png)
+![Gameplay](gameplay.png)
 
-## How it’s made
+## Controls
 
-Batti is built with plain HTML, CSS, and JavaScript. The game itself is drawn on an HTML canvas; the character and enemy artwork, effects, and audio are loaded from the image and sound files in this repository. There’s no game engine or external runtime dependency.
+- **WASD** or **Arrow keys** — Move
+- **P** or **Esc** — Pause / Resume
+- **R** — Restart after game over
+- **Sound button** (top right) — Mute / unmute
 
-## AI use
+## How it works
 
-I used AI as a coding assistant while working on enemy movement, including the orbiting and spacing behavior, and when investigating bugs and implementation questions. 
+You start with 3 lives. Every battery gives you 1 point, and enemies get faster as your score goes up. Every 15 points, another enemy spawns. If an enemy hits you, you lose a life and reset to your starting spot.
+
+## Running locally
+
+Clone or download the repo and open `index.html` in any browser. No build step or dependencies needed—just plain HTML, CSS, and JavaScript on a `<canvas>`.
