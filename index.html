@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#172b2c">
+    <meta name="theme-color" content="#f2e7d2">
     <meta name="description" content="A small pixel-art survival game. Keep Batti charged and see how long you can dodge the chasers.">
     <title>Batti! — a little arcade game</title>
     <link rel="stylesheet" href="style.css">
@@ -18,22 +18,13 @@
 
         <main>
             <section class="menu" id="main-menu" aria-labelledby="menu-title">
-                <div class="menu-copy">
-                    <p class="eyebrow">The battery run</p>
-                    <h1 class="title" id="menu-title">Batti<span>!</span></h1>
-                    <p class="subtitle">Pick up the batteries.<br>Try not to get caught.</p>
-                    <div class="actions">
-                        <button class="btn btn-primary" id="play-button" type="button" disabled>Play</button>
-                        <button class="btn btn-secondary" id="how-to-play-button" type="button">How to play</button>
-                    </div>
-                    <p class="best-score">Best run <strong id="menu-high-score">000</strong></p>
+                <h1 class="title" id="menu-title">Batti<span>!</span></h1>
+                <p class="subtitle">A little robot. A very big battery problem.</p>
+                <div class="actions">
+                    <button class="btn btn-primary" id="play-button" type="button" disabled>Play</button>
+                    <button class="btn btn-secondary" id="how-to-play-button" type="button">How to play</button>
                 </div>
-                <div class="scene" aria-hidden="true">
-                    <img class="scene-runner" src="runner.png" data-sprite="player" alt="">
-                    <img class="scene-battery" src="battery.png" data-sprite="battery" alt="">
-                    <img class="scene-chaser" src="enemy_speedster.png" data-sprite="speedster" alt="">
-                </div>
-                <p class="menu-hint"><kbd>WASD</kbd> move <span>·</span> <kbd>P</kbd> pause</p>
+                <p class="best-score">Best run <strong id="menu-high-score">000</strong></p>
             </section>
 
             <section class="game-screen" id="game-screen" aria-label="Batti game" hidden>

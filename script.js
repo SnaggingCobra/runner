@@ -649,12 +649,6 @@ function gameLoop() {
 Promise.all(
   Object.entries(assetPaths).map(([name, path]) => loadAsset(name, path))
 ).then(() => {
-  document.querySelectorAll("[data-sprite]").forEach((image) => {
-    const sprite = assets[image.dataset.sprite];
-    if (sprite instanceof HTMLCanvasElement) {
-      image.src = sprite.toDataURL();
-    }
-  });
   updateMenuHighScore();
   playButton.disabled = false;
   spawnBattery();
