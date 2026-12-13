@@ -3,34 +3,36 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f2e7d2">
+    <meta name="theme-color" content="#f1f0e8">
     <meta name="description" content="A small pixel-art survival game. Keep Batti charged and see how long you can dodge the chasers.">
-    <title>Batti! — a little arcade game</title>
+    <title>Batti</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
         <header class="header">
             <button class="sound-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Mute sound">
-                <span class="sound-icon" aria-hidden="true">♪</span> <span id="sound-label">Sound on</span>
+                <span id="sound-label">Sound on</span>
             </button>
         </header>
 
         <main>
             <section class="menu" id="main-menu" aria-labelledby="menu-title">
-                <h1 class="title" id="menu-title">Batti<span>!</span></h1>
-                <p class="subtitle">A little robot. A very big battery problem.</p>
-                <div class="actions">
-                    <button class="btn btn-primary" id="play-button" type="button" disabled>Play</button>
-                    <button class="btn btn-secondary" id="how-to-play-button" type="button">How to play</button>
+                <div class="menu-copy">
+                    <h1 class="title" id="menu-title">Batti</h1>
+                    <p class="subtitle">Collect batteries. Avoid the chasers.</p>
+                    <div class="actions">
+                        <button class="btn btn-primary" id="play-button" type="button" disabled>Play</button>
+                        <button class="btn btn-secondary" id="how-to-play-button" type="button">How to play</button>
+                    </div>
+                    <p class="best-score">Best score <strong id="menu-high-score">000</strong></p>
                 </div>
-                <p class="best-score">Best run <strong id="menu-high-score">000</strong></p>
             </section>
 
             <section class="game-screen" id="game-screen" aria-label="Batti game" hidden>
                 <div class="game-bar">
                     <span class="game-title">Batti<span class="brand-period">!</span> <span class="game-divider">—</span> keep moving</span>
-                    <span class="game-controls-hint"><kbd>WASD</kbd> / <kbd>← ↑ ↓ →</kbd> move <i aria-hidden="true">·</i> <kbd>P</kbd> pause</span>
+                    <span class="game-controls-hint"><kbd>WASD</kbd> / <kbd>Arrow keys</kbd> move <i aria-hidden="true">·</i> <kbd>P</kbd> pause</span>
                 </div>
                 <canvas id="game" width="800" height="500" aria-label="Game area"></canvas>
                 <div class="touch-controls" aria-label="Touch movement controls">
@@ -46,14 +48,14 @@
 
     <dialog class="dialog" id="how-to-play-dialog" aria-labelledby="dialog-title">
         <div class="dialog-header">
-            <div><p class="eyebrow">Quick notes</p><h2 id="dialog-title">How to play</h2></div>
+            <div><h2 id="dialog-title">How to play</h2></div>
             <button class="close-btn" id="close-how-to-play" type="button" aria-label="Close">×</button>
         </div>
         <ul class="rules">
-            <li><span class="rule-number">01</span><span><strong>Move around</strong><small>WASD, arrow keys, or the touch pad</small></span></li>
-            <li><span class="rule-number">02</span><span><strong>Pick up batteries</strong><small>Each one adds a point to your score</small></span></li>
-            <li><span class="rule-number">03</span><span><strong>Don't get bonked</strong><small>The chasers get faster as you collect more</small></span></li>
-            <li><span class="rule-number">04</span><span><strong>Need a breather?</strong><small>P / Esc pauses. R starts a fresh run</small></span></li>
+            <li><span><strong>Move around</strong><small>WASD, arrow keys, or the touch pad</small></span></li>
+            <li><span><strong>Pick up batteries</strong><small>Each one adds a point to your score</small></span></li>
+            <li><span><strong>Don't get bonked</strong><small>The chasers get faster as you collect more</small></span></li>
+            <li><span><strong>Pause any time</strong><small>P / Esc pauses. R starts a fresh run</small></span></li>
         </ul>
         <button class="btn btn-primary dialog-play" id="dialog-play-button" type="button">Got it, let's play</button>
     </dialog>
