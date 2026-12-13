@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#f5a46f">
+    <meta name="theme-color" content="#f2e7d0">
     <meta name="description" content="A small pixel-art survival game. Keep Batti charged and see how long you can dodge the chasers.">
     <title>Batti! — a little arcade game</title>
     <link rel="stylesheet" href="style.css">
@@ -11,17 +11,15 @@
 <body>
     <div class="container">
         <header class="header">
-            <a class="brand" href="#main-menu" aria-label="Batti home">BATTI<span class="brand-period">!</span></a>
             <button class="sound-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Mute sound">
-                <span class="sound-icon" aria-hidden="true">♪</span> <span id="sound-label">sound on</span>
+                <span class="sound-icon" aria-hidden="true">♪</span> <span id="sound-label">Sound on</span>
             </button>
         </header>
 
         <main>
             <section class="menu" id="main-menu" aria-labelledby="menu-title">
-                <p class="eyebrow">A tiny survival game</p>
                 <h1 class="title" id="menu-title">Batti<span>!</span></h1>
-                <p class="subtitle">Collect batteries. Dodge the chasers.</p>
+                <p class="subtitle">Pick up batteries. Stay away from the chasers.</p>
                 <div class="actions">
                     <button class="btn btn-primary" id="play-button" type="button" disabled>Play</button>
                     <button class="btn btn-secondary" id="how-to-play-button" type="button">How to play</button>
@@ -31,7 +29,7 @@
 
             <section class="game-screen" id="game-screen" aria-label="Batti game" hidden>
                 <div class="game-bar">
-                    <span class="game-title">BATTI<span class="brand-period">!</span> <span class="game-divider">—</span> keep moving</span>
+                    <span class="game-title">Batti<span class="brand-period">!</span> <span class="game-divider">—</span> keep moving</span>
                     <span class="game-controls-hint"><kbd>WASD</kbd> / <kbd>← ↑ ↓ →</kbd> move <i aria-hidden="true">·</i> <kbd>P</kbd> pause</span>
                 </div>
                 <canvas id="game" width="800" height="500" aria-label="Game area"></canvas>
