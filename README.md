@@ -17,6 +17,8 @@ Avoid the chasers while collecting batteries. How long can you stay out of reach
 - After a game over, press **R** to start again.
 - Use the sound button to turn audio on or off.
 
+You start with three lives, and each battery adds a point. Getting caught costs a life. The chasers speed up as your score grows, and another joins every 15 batteries. They don't all move the same way, so keep moving.
+
 ## How I made Batti
 
 I built Batti with the basics already in the browser. No game engine or extra framework:
@@ -28,6 +30,10 @@ I built Batti with the basics already in the browser. No game engine or extra fr
 ## What took me a while
 
 I tried a few menu designs before settling on this simple one. The pixel art has dark backgrounds that looked odd against the lighter menus, so I left the menu text-only and kept the sprites in the game. I also had to tweak the touch controls to make them work well on smaller screens.
+
+## A note on AI
+
+I used AI for some help with enemy behavior, especially orbiting and spacing, and while debugging.
 
 ## Run locally
 
