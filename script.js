@@ -513,57 +513,57 @@ function draw() {
     drawActor(enemy.sprite, enemy, sprite.width, sprite.height, sprite.color);
   });
 
-  ctx.fillStyle = "rgba(30, 27, 57, 0.88)";
+  ctx.fillStyle = "rgba(18, 38, 38, 0.9)";
   ctx.fillRect(12, 12, 178, 86);
-  ctx.strokeStyle = "rgba(237, 226, 255, 0.28)";
+  ctx.strokeStyle = "rgba(169, 199, 135, 0.32)";
   ctx.strokeRect(12.5, 12.5, 177, 85);
 
-  ctx.fillStyle = "#c6bed9";
+  ctx.fillStyle = "#b8c5a7";
   ctx.font = "11px monospace";
   ctx.fillText("CELLS COLLECTED", 24, 34);
-  ctx.fillStyle = "#fff3d8";
+  ctx.fillStyle = "#f0ecd8";
   ctx.font = "bold 24px monospace";
   ctx.fillText(String(score).padStart(2, "0"), 22, 62);
 
-  ctx.fillStyle = "#ffc866";
+  ctx.fillStyle = "#f3c450";
   ctx.font = "11px monospace";
   ctx.fillText("BEST " + String(highScore).padStart(2, "0"), 83, 59);
-  ctx.fillStyle = "#b7cf83";
+  ctx.fillStyle = "#a9c787";
   ctx.font = "11px monospace";
   ctx.fillText("✦  " + enemies.length + (enemies.length === 1 ? " chaser" : " chasers"), 24, 91);
 
-  ctx.fillStyle = "rgba(30, 27, 57, 0.88)";
+  ctx.fillStyle = "rgba(18, 38, 38, 0.9)";
   ctx.fillRect(canvas.width - 132, 12, 120, 42);
-  ctx.strokeStyle = "rgba(237, 226, 255, 0.28)";
+  ctx.strokeStyle = "rgba(169, 199, 135, 0.32)";
   ctx.strokeRect(canvas.width - 131.5, 12.5, 119, 41);
-  ctx.fillStyle = "#c6bed9";
+  ctx.fillStyle = "#b8c5a7";
   ctx.font = "11px monospace";
   ctx.fillText("LIVES", canvas.width - 116, 37);
-  ctx.fillStyle = "#ee8c78";
+  ctx.fillStyle = "#d7775c";
   ctx.font = "bold 18px monospace";
   ctx.fillText("♥".repeat(Math.max(0, lives)), canvas.width - 72, 39);
 
   drawEffects(performance.now());
 
   if (gameOver) {
-    ctx.fillStyle = "rgba(31, 26, 52, 0.92)";
+    ctx.fillStyle = "rgba(17, 35, 35, 0.94)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     ctx.textAlign = "center";
 
-    ctx.fillStyle = "#ffc866";
+    ctx.fillStyle = "#f3c450";
     ctx.font = "48px monospace";
     ctx.fillText("GAME OVER", 400, 210);
 
-    ctx.fillStyle = "#fff3d8";
+    ctx.fillStyle = "#f0ecd8";
     ctx.font = "22px monospace";
     ctx.fillText("FINAL SCORE: " + score, 400, 260);
 
-    ctx.fillStyle = "#b7cf83";
+    ctx.fillStyle = "#a9c787";
     ctx.font = "20px monospace";
     ctx.fillText("HIGH SCORE: " + highScore, 400, 300);
 
-    ctx.fillStyle = "#ee8c78";
+    ctx.fillStyle = "#d7775c";
     ctx.font = "18px monospace";
     ctx.fillText("PRESS R TO RESTART", 400, 350);
     ctx.textAlign = "left";
@@ -571,13 +571,10 @@ function draw() {
 }
 
 function drawArena() {
-  const floor = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
-  floor.addColorStop(0, "#272449");
-  floor.addColorStop(1, "#3b3656");
-  ctx.fillStyle = floor;
+  ctx.fillStyle = "#1a3030";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  ctx.fillStyle = "rgba(255, 243, 216, 0.12)";
+  ctx.fillStyle = "rgba(169, 199, 135, 0.15)";
   [
     [246, 139, 3, 2], [324, 196, 2, 2], [533, 114, 4, 2],
     [690, 188, 2, 3], [422, 368, 3, 2], [264, 412, 2, 2],
@@ -590,27 +587,27 @@ function drawArena() {
 }
 
 function drawPauseScreen() {
-  ctx.fillStyle = "rgba(35, 30, 61, 0.94)";
+  ctx.fillStyle = "rgba(18, 39, 39, 0.96)";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   ctx.textAlign = "center";
 
-  ctx.fillStyle = "#ffc866";
+  ctx.fillStyle = "#f3c450";
   ctx.font = "bold 46px monospace";
   ctx.fillText("PAUSED", 400, 180);
 
-  ctx.fillStyle = "#fff3d8";
+  ctx.fillStyle = "#f0ecd8";
   ctx.font = "18px monospace";
   ctx.fillText("Take a break!", 400, 220);
 
-  ctx.fillStyle = "#b7cf83";
+  ctx.fillStyle = "#a9c787";
   ctx.fillRect(290, 270, 220, 55);
 
-  ctx.fillStyle = "#34284d";
+  ctx.fillStyle = "#24322a";
   ctx.font = "bold 20px monospace";
   ctx.fillText("RESUME", 400, 305);
 
-  ctx.fillStyle = "#c6bed9";
+  ctx.fillStyle = "#b8c5a7";
   ctx.font = "14px monospace";
   ctx.fillText("PRESS P OR ESC TO RESUME", 400, 370);
 
@@ -652,6 +649,12 @@ function gameLoop() {
 Promise.all(
   Object.entries(assetPaths).map(([name, path]) => loadAsset(name, path))
 ).then(() => {
+  document.querySelectorAll("[data-sprite]").forEach((image) => {
+    const sprite = assets[image.dataset.sprite];
+    if (sprite instanceof HTMLCanvasElement) {
+      image.src = sprite.toDataURL();
+    }
+  });
   updateMenuHighScore();
   playButton.disabled = false;
   spawnBattery();
