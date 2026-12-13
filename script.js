@@ -139,8 +139,8 @@ function spawnEffect(type, x, y) {
 }
 
 const player = {
-  x: 100,
-  y: 100,
+  x: 220,
+  y: 160,
   size: 30,
   speed: 4
 };
@@ -351,8 +351,8 @@ function checkEnemyCollision() {
         player.y + player.size / 2
       );
 
-      player.x = 100;
-      player.y = 100;
+      player.x = 220;
+      player.y = 160;
 
       if (lives <= 0) {
         gameOver = true;
@@ -513,57 +513,57 @@ function draw() {
     drawActor(enemy.sprite, enemy, sprite.width, sprite.height, sprite.color);
   });
 
-  ctx.fillStyle = "rgba(17, 23, 17, 0.78)";
-  ctx.fillRect(12, 12, 178, 98);
-  ctx.strokeStyle = "rgba(157, 165, 143, 0.24)";
-  ctx.strokeRect(12.5, 12.5, 177, 97);
+  ctx.fillStyle = "rgba(30, 27, 57, 0.88)";
+  ctx.fillRect(12, 12, 178, 86);
+  ctx.strokeStyle = "rgba(237, 226, 255, 0.28)";
+  ctx.strokeRect(12.5, 12.5, 177, 85);
 
-  ctx.fillStyle = "#9da58f";
+  ctx.fillStyle = "#c6bed9";
   ctx.font = "11px monospace";
   ctx.fillText("CELLS COLLECTED", 24, 34);
-  ctx.fillStyle = "#f0e9d8";
+  ctx.fillStyle = "#fff3d8";
   ctx.font = "bold 24px monospace";
   ctx.fillText(String(score).padStart(2, "0"), 22, 62);
 
-  ctx.fillStyle = "#f4ba4e";
+  ctx.fillStyle = "#ffc866";
   ctx.font = "11px monospace";
   ctx.fillText("BEST " + String(highScore).padStart(2, "0"), 83, 59);
-  ctx.fillStyle = "#a9bd7a";
+  ctx.fillStyle = "#b7cf83";
   ctx.font = "11px monospace";
   ctx.fillText("✦  " + enemies.length + (enemies.length === 1 ? " chaser" : " chasers"), 24, 91);
 
-  ctx.fillStyle = "rgba(17, 23, 17, 0.78)";
+  ctx.fillStyle = "rgba(30, 27, 57, 0.88)";
   ctx.fillRect(canvas.width - 132, 12, 120, 42);
-  ctx.strokeStyle = "rgba(157, 165, 143, 0.24)";
+  ctx.strokeStyle = "rgba(237, 226, 255, 0.28)";
   ctx.strokeRect(canvas.width - 131.5, 12.5, 119, 41);
-  ctx.fillStyle = "#9da58f";
+  ctx.fillStyle = "#c6bed9";
   ctx.font = "11px monospace";
   ctx.fillText("LIVES", canvas.width - 116, 37);
-  ctx.fillStyle = "#d18463";
+  ctx.fillStyle = "#ee8c78";
   ctx.font = "bold 18px monospace";
   ctx.fillText("♥".repeat(Math.max(0, lives)), canvas.width - 72, 39);
 
   drawEffects(performance.now());
 
   if (gameOver) {
-    ctx.fillStyle = "rgba(15, 19, 16, 0.9)";
+    ctx.fillStyle = "rgba(31, 26, 52, 0.92)";
     ctx.fillRect(0, 0, canvas.width, canvas.height);
 
     ctx.textAlign = "center";
 
-    ctx.fillStyle = "#d18463";
+    ctx.fillStyle = "#ffc866";
     ctx.font = "48px monospace";
     ctx.fillText("GAME OVER", 400, 210);
 
-    ctx.fillStyle = "#e8e4d8";
+    ctx.fillStyle = "#fff3d8";
     ctx.font = "22px monospace";
     ctx.fillText("FINAL SCORE: " + score, 400, 260);
 
-    ctx.fillStyle = "#a5b58d";
+    ctx.fillStyle = "#b7cf83";
     ctx.font = "20px monospace";
     ctx.fillText("HIGH SCORE: " + highScore, 400, 300);
 
-    ctx.fillStyle = "#d18463";
+    ctx.fillStyle = "#ee8c78";
     ctx.font = "18px monospace";
     ctx.fillText("PRESS R TO RESTART", 400, 350);
     ctx.textAlign = "left";
@@ -571,10 +571,13 @@ function draw() {
 }
 
 function drawArena() {
-  ctx.fillStyle = "#1a241b";
+  const floor = ctx.createLinearGradient(0, 0, canvas.width, canvas.height);
+  floor.addColorStop(0, "#272449");
+  floor.addColorStop(1, "#3b3656");
+  ctx.fillStyle = floor;
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
-  ctx.fillStyle = "rgba(169, 189, 122, 0.12)";
+  ctx.fillStyle = "rgba(255, 243, 216, 0.12)";
   [
     [246, 139, 3, 2], [324, 196, 2, 2], [533, 114, 4, 2],
     [690, 188, 2, 3], [422, 368, 3, 2], [264, 412, 2, 2],
@@ -587,27 +590,27 @@ function drawArena() {
 }
 
 function drawPauseScreen() {
-  ctx.fillStyle = "rgba(15, 19, 16, 0.94)";
+  ctx.fillStyle = "rgba(35, 30, 61, 0.94)";
   ctx.fillRect(0, 0, canvas.width, canvas.height);
 
   ctx.textAlign = "center";
 
-  ctx.fillStyle = "#d18463";
+  ctx.fillStyle = "#ffc866";
   ctx.font = "bold 46px monospace";
   ctx.fillText("PAUSED", 400, 180);
 
-  ctx.fillStyle = "#e8e4d8";
+  ctx.fillStyle = "#fff3d8";
   ctx.font = "18px monospace";
   ctx.fillText("Take a break!", 400, 220);
 
-  ctx.fillStyle = "#a5b58d";
+  ctx.fillStyle = "#b7cf83";
   ctx.fillRect(290, 270, 220, 55);
 
-  ctx.fillStyle = "#171b18";
+  ctx.fillStyle = "#34284d";
   ctx.font = "bold 20px monospace";
   ctx.fillText("RESUME", 400, 305);
 
-  ctx.fillStyle = "#b2b4a9";
+  ctx.fillStyle = "#c6bed9";
   ctx.font = "14px monospace";
   ctx.fillText("PRESS P OR ESC TO RESUME", 400, 370);
 
@@ -688,8 +691,8 @@ function restartGame() {
   lives = 3;
   gameOver = false;
   isPaused = false;
-  player.x = 100;
-  player.y = 100;
+  player.x = 220;
+  player.y = 160;
   enemies.splice(0, enemies.length, {
     x: 650,
     y: 350,

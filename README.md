@@ -4,6 +4,12 @@ Batti is a small pixel-art survival game about keeping one little robot charged 
 
 **Play:** [snaggingcobra.github.io/runner](https://snaggingcobra.github.io/runner/)
 
+## Screenshots
+
+![Batti's menu](menu.png)
+
+![A run in progress](gameplay.png)
+
 ## How to play
 
 You start with three lives. Pick up batteries to score points, and try not to get bonked by the chasers. They get faster as your score grows, and another one joins every 15 batteries.
