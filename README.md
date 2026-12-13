@@ -1,26 +1,33 @@
-# Batti
+# Batti!
 
-A small browser survival game. Grab batteries to score points and dodge the enemies chasing you.
+Batti is a small pixel-art survival game about keeping one little robot charged while a growing gang of chasers tries to catch up.
 
-Play it here: [snaggingcobra.github.io/runner](https://snaggingcobra.github.io/runner/)
+**Play:** [snaggingcobra.github.io/runner](https://snaggingcobra.github.io/runner/)
 
-## Screenshots
+## How to play
 
-![Main menu](menu.png)
+You start with three lives. Pick up batteries to score points, and try not to get bonked by the chasers. They get faster as your score grows, and another one joins every 15 batteries.
 
-![Gameplay](gameplay.png)
+| Input | Action |
+| --- | --- |
+| **WASD** or **Arrow keys** | Move |
+| **P** or **Esc** | Pause or resume |
+| **R** | Start over after game over |
+| **Sound** button | Mute or unmute |
+| **On-screen arrows** | Move on a touch screen |
 
-## Controls
+Your best score is saved in this browser.
 
-- **WASD** or **Arrow keys** — Move
-- **P** or **Esc** — Pause / Resume
-- **R** — Restart after game over
-- **Sound button** (top right) — Mute / unmute
+## Run it yourself
 
-## How it works
+Clone or download this repository, then open `index.html` in a browser. That's it: no install, build step, or server required.
 
-You start with 3 lives. Every battery gives you 1 point, and enemies get faster as your score goes up. Every 15 points, another enemy spawns. If an enemy hits you, you lose a life and reset to your starting spot.
+The game is made with plain HTML, CSS, and JavaScript. Graphics and sound are included in the repository.
 
-## Running locally
+## Project files
 
-Clone or download the repo and open `index.html` in any browser. No build step or dependencies needed—just plain HTML, CSS, and JavaScript on a `<canvas>`.
+- `index.html` — menu, instructions, and game canvas
+- `style.css` — layout and styling
+- `script.js` — movement, scoring, enemies, and drawing
+- `*.png` — character, battery, effects, and screenshots
+- `*.mp3` — music and sound effects

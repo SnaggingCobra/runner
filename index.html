@@ -3,60 +3,77 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <meta name="theme-color" content="#121417">
-    <title>Batti</title>
+    <meta name="theme-color" content="#111711">
+    <meta name="description" content="A small pixel-art survival game. Keep Batti charged and see how long you can dodge the chasers.">
+    <title>Batti — a little arcade game</title>
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
     <div class="container">
         <header class="header">
-            <a class="brand" href="#main-menu">Batti</a>
+            <a class="brand" href="#main-menu" aria-label="Batti home">BATTI<span class="brand-period">!</span></a>
             <button class="sound-btn" id="sound-toggle" type="button" aria-pressed="false" aria-label="Mute sound">
-                SOUND ON
+                <span class="sound-icon" aria-hidden="true">♪</span> <span id="sound-label">sound on</span>
             </button>
         </header>
 
         <main>
             <section class="menu" id="main-menu" aria-labelledby="menu-title">
-                <h1 class="title" id="menu-title">Batti</h1>
-                <p class="subtitle">Collect batteries and avoid enemies.</p>
-
-                <div class="actions">
-                    <button class="btn btn-primary" id="play-button" type="button" disabled>Play</button>
-                    <button class="btn btn-secondary" id="how-to-play-button" type="button">How to Play</button>
+                <div class="hero-art" aria-hidden="true">
+                    <img class="hero-runner" src="runner.png" alt="">
+                    <img class="hero-battery" src="battery.png" alt="">
+                    <span class="art-caption">keep this little guy charged</span>
                 </div>
 
-                <div class="high-score">
-                    High Score: <strong id="menu-high-score">000</strong>
+                <div class="menu-copy">
+                    <p class="eyebrow">a little arcade game</p>
+                    <h1 class="title" id="menu-title">Batti<span>!</span></h1>
+                    <p class="subtitle">One robot. A pile of batteries.<br>Those weird little chasers.</p>
+
+                    <div class="actions">
+                        <button class="btn btn-primary" id="play-button" type="button" disabled>Play</button>
+                        <button class="btn btn-secondary" id="how-to-play-button" type="button">How to play</button>
+                    </div>
+
+                    <div class="score-card">
+                        <span class="score-star" aria-hidden="true">★</span>
+                        <span class="score-label">Best run</span>
+                        <strong id="menu-high-score">000</strong>
+                        <span class="score-unit">cells</span>
+                    </div>
                 </div>
+                <p class="menu-footer">Made with pixels, patience &amp; three lives. <span>Move: WASD / arrows</span></p>
             </section>
 
             <section class="game-screen" id="game-screen" aria-label="Batti game" hidden>
                 <div class="game-bar">
-                    <span>Batti</span>
-                    <span>Move: WASD or Arrows · Pause: P</span>
+                    <span class="game-title">BATTI<span class="brand-period">!</span> <span class="game-divider">—</span> don't get caught</span>
+                    <span class="game-controls-hint"><kbd>WASD</kbd> / <kbd>← ↑ ↓ →</kbd> move <i aria-hidden="true">·</i> <kbd>P</kbd> pause</span>
                 </div>
                 <canvas id="game" width="800" height="500" aria-label="Game area"></canvas>
-                <p class="game-hint">Press R to restart after game over.</p>
+                <div class="touch-controls" aria-label="Touch movement controls">
+                    <button class="touch-key touch-up" type="button" data-key="arrowup" aria-label="Move up">↑</button>
+                    <button class="touch-key touch-left" type="button" data-key="arrowleft" aria-label="Move left">←</button>
+                    <button class="touch-key touch-down" type="button" data-key="arrowdown" aria-label="Move down">↓</button>
+                    <button class="touch-key touch-right" type="button" data-key="arrowright" aria-label="Move right">→</button>
+                </div>
+                <p class="game-hint"><kbd>R</kbd> to have another go after game over</p>
             </section>
         </main>
-    </div>
-    <div>
-        <H3>2</H3>
     </div>
 
     <dialog class="dialog" id="how-to-play-dialog" aria-labelledby="dialog-title">
         <div class="dialog-header">
-            <h2 id="dialog-title">How to Play</h2>
+            <div><p class="eyebrow">Quick notes</p><h2 id="dialog-title">How to play</h2></div>
             <button class="close-btn" id="close-how-to-play" type="button" aria-label="Close">×</button>
         </div>
         <ul class="rules">
-            <li><strong>Move:</strong> WASD or arrow keys</li>
-            <li><strong>Collect:</strong> Grab batteries to score</li>
-            <li><strong>Survive:</strong> Avoid enemies; more spawn as your score grows</li>
-            <li><strong>Pause / Restart:</strong> P to pause, R to restart after game over</li>
+            <li><span class="rule-number">01</span><span><strong>Move around</strong><small>WASD, arrow keys, or the touch pad</small></span></li>
+            <li><span class="rule-number">02</span><span><strong>Pick up batteries</strong><small>Each one adds a point to your score</small></span></li>
+            <li><span class="rule-number">03</span><span><strong>Don't get bonked</strong><small>The chasers get faster as you collect more</small></span></li>
+            <li><span class="rule-number">04</span><span><strong>Need a breather?</strong><small>P / Esc pauses. R starts a fresh run</small></span></li>
         </ul>
-        <button class="btn btn-primary dialog-play" id="dialog-play-button" type="button">Play</button>
+        <button class="btn btn-primary dialog-play" id="dialog-play-button" type="button">Got it, let's play</button>
     </dialog>
 
     <script src="script.js"></script>

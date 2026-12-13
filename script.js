@@ -11,6 +11,7 @@ const howToPlayDialog = document.getElementById("how-to-play-dialog");
 const closeHowToPlayButton = document.getElementById("close-how-to-play");
 const dialogPlayButton = document.getElementById("dialog-play-button");
 const soundToggle = document.getElementById("sound-toggle");
+const soundLabel = document.getElementById("sound-label");
 
 const backgroundMusic = new Audio("background_music.mp3");
 backgroundMusic.loop = true;
@@ -29,7 +30,7 @@ soundToggle.addEventListener("click", () => {
   gameSounds.forEach((sound) => {
     sound.muted = soundMuted;
   });
-  soundToggle.textContent = soundMuted ? "SOUND OFF" : "SOUND ON";
+  soundLabel.textContent = soundMuted ? "Sound off" : "Sound on";
   soundToggle.setAttribute("aria-pressed", String(soundMuted));
   soundToggle.setAttribute("aria-label", soundMuted ? "Unmute sound" : "Mute sound");
 });
@@ -190,6 +191,30 @@ let isPaused = false;
 
 
 const keys = {};
+const touchKeys = document.querySelectorAll(".touch-key");
+
+touchKeys.forEach((button) => {
+  const key = button.dataset.key;
+
+  button.addEventListener("pointerdown", (event) => {
+    event.preventDefault();
+    button.setPointerCapture(event.pointerId);
+    keys[key] = true;
+  });
+
+  const releaseKey = () => {
+    keys[key] = false;
+  };
+  button.addEventListener("pointerup", releaseKey);
+  button.addEventListener("pointercancel", releaseKey);
+  button.addEventListener("lostpointercapture", releaseKey);
+});
+
+window.addEventListener("blur", () => {
+  Object.keys(keys).forEach((key) => {
+    keys[key] = false;
+  });
+});
 
 window.addEventListener("keydown", (event) => {
   const key = event.key.toLowerCase();
@@ -471,6 +496,7 @@ function drawEffects(now) {
 
 function draw() {
   ctx.clearRect(0, 0, canvas.width, canvas.height);
+  drawArena();
 
   drawActor("player", player, 44, 68, "#d18463");
   drawAsset(
@@ -487,20 +513,35 @@ function draw() {
     drawActor(enemy.sprite, enemy, sprite.width, sprite.height, sprite.color);
   });
 
-  ctx.fillStyle = "#e8e4d8";
-  ctx.font = "20px monospace";
-  ctx.fillText("BATTERIES: " + score, 20, 30);
+  ctx.fillStyle = "rgba(17, 23, 17, 0.78)";
+  ctx.fillRect(12, 12, 178, 98);
+  ctx.strokeStyle = "rgba(157, 165, 143, 0.24)";
+  ctx.strokeRect(12.5, 12.5, 177, 97);
 
+  ctx.fillStyle = "#9da58f";
+  ctx.font = "11px monospace";
+  ctx.fillText("CELLS COLLECTED", 24, 34);
+  ctx.fillStyle = "#f0e9d8";
+  ctx.font = "bold 24px monospace";
+  ctx.fillText(String(score).padStart(2, "0"), 22, 62);
+
+  ctx.fillStyle = "#f4ba4e";
+  ctx.font = "11px monospace";
+  ctx.fillText("BEST " + String(highScore).padStart(2, "0"), 83, 59);
+  ctx.fillStyle = "#a9bd7a";
+  ctx.font = "11px monospace";
+  ctx.fillText("✦  " + enemies.length + (enemies.length === 1 ? " chaser" : " chasers"), 24, 91);
+
+  ctx.fillStyle = "rgba(17, 23, 17, 0.78)";
+  ctx.fillRect(canvas.width - 132, 12, 120, 42);
+  ctx.strokeStyle = "rgba(157, 165, 143, 0.24)";
+  ctx.strokeRect(canvas.width - 131.5, 12.5, 119, 41);
+  ctx.fillStyle = "#9da58f";
+  ctx.font = "11px monospace";
+  ctx.fillText("LIVES", canvas.width - 116, 37);
   ctx.fillStyle = "#d18463";
-  ctx.font = "17px monospace";
-  ctx.fillText("BEST: " + highScore, 22, 58);
-
-  ctx.fillStyle = "#d18463";
-  ctx.fillText("LIVES: " + lives, 650, 30);
-
-  ctx.fillStyle = "#a5b58d";
-  ctx.font = "16px monospace";
-  ctx.fillText("ENEMIES: " + enemies.length, 20, 85);
+  ctx.font = "bold 18px monospace";
+  ctx.fillText("♥".repeat(Math.max(0, lives)), canvas.width - 72, 39);
 
   drawEffects(performance.now());
 
@@ -527,6 +568,22 @@ function draw() {
     ctx.fillText("PRESS R TO RESTART", 400, 350);
     ctx.textAlign = "left";
   }
+}
+
+function drawArena() {
+  ctx.fillStyle = "#1a241b";
+  ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+  ctx.fillStyle = "rgba(169, 189, 122, 0.12)";
+  [
+    [246, 139, 3, 2], [324, 196, 2, 2], [533, 114, 4, 2],
+    [690, 188, 2, 3], [422, 368, 3, 2], [264, 412, 2, 2],
+    [742, 390, 4, 2], [583, 305, 2, 2], [119, 236, 3, 2],
+    [373, 78, 2, 2], [649, 446, 3, 2], [176, 347, 2, 3],
+    [495, 453, 2, 2], [733, 92, 3, 2], [88, 424, 2, 2]
+  ].forEach(([x, y, width, height]) => {
+    ctx.fillRect(x, y, width, height);
+  });
 }
 
 function drawPauseScreen() {
@@ -592,6 +649,12 @@ function gameLoop() {
 Promise.all(
   Object.entries(assetPaths).map(([name, path]) => loadAsset(name, path))
 ).then(() => {
+  if (assets.player instanceof HTMLCanvasElement) {
+    document.querySelector(".hero-runner").src = assets.player.toDataURL();
+  }
+  if (assets.battery instanceof HTMLCanvasElement) {
+    document.querySelector(".hero-battery").src = assets.battery.toDataURL();
+  }
   updateMenuHighScore();
   playButton.disabled = false;
   spawnBattery();
