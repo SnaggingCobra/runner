@@ -1,40 +1,30 @@
 # Batti
 
-Avoid the chasers while collecting batteries. How long can you stay out of reach?
+You're Batti, a little robot trying to stay ahead of a few persistent chasers. Pick up batteries, keep moving, and see how long you last.
 
 [Play it in your browser](https://snaggingcobra.github.io/runner/)
 
 ## Screenshots
 
-![Batti's title screen](menu.png)
+![Batti's simple title screen](menu.png)
 
-![Batti collecting a battery while a chaser closes in](gameplay.png)
+![Batti collecting batteries while avoiding a chaser](gameplay.png)
 
 ## How to play
 
-- Move Batti with **WASD**, the **arrow keys**, or the on-screen controls on a phone or tablet.
+- Move with **WASD**, the **arrow keys**, or the on-screen buttons on mobile.
 - Press **P** or **Esc** to pause.
-- After a game over, press **R** to start again.
-- Use the sound button to turn audio on or off.
+- Press **R** to start a new run after a game over.
+- Use the **Sound** button to turn audio on or off.
 
-You start with three lives, and each battery adds a point. Getting caught costs a life. The chasers speed up as your score grows, and another joins every 15 batteries. They don't all move the same way, so keep moving.
+## How I made it
 
-## How I made Batti
+I kept the tech simple: the menu and help screen are HTML and CSS, and the game runs in a JavaScript canvas. There's no framework or game engine. JavaScript handles movement, chasers, collisions, and the score; the browser's audio and local storage APIs take care of sound and your best score.
 
-I built Batti with the basics already in the browser. No game engine or extra framework:
+## What took a few tries
 
-- **HTML and CSS** for the menu, help screen, and layout.
-- **JavaScript and the Canvas API** for movement, chasers, collisions, and scoring.
-- The browser's **audio and local storage** for sound and your best score.
+Settling on the menu took longer than I expected. The pixel sprites have dark backgrounds, which looked out of place on the lighter designs I tried, so I kept the menu text-only and left the sprites in the game. Getting the touch controls to feel right on a small screen took some tweaking too.
 
-## What took me a while
+## Run it locally
 
-I tried a few menu designs before settling on this simple one. The pixel art has dark backgrounds that looked odd against the lighter menus, so I left the menu text-only and kept the sprites in the game. I also had to tweak the touch controls to make them work well on smaller screens.
-
-## A note on AI
-
-I used AI for some help with enemy behavior, especially orbiting and spacing, and while debugging.
-
-## Run locally
-
-Open `index.html` in a browser. There's nothing to install or build.
+Open `index.html` in a browser.
