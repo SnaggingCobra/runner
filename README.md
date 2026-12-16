@@ -1,30 +1,41 @@
 # Batti
 
-You're Batti, a little robot trying to stay ahead of a few persistent chasers. Pick up batteries, keep moving, and see how long you last.
+Batti is a simple game made with simple language html css and js . herer your objective is run froom enemy and collect points aka batteries  each 15 batteries a new eney will come and chase you you have 3 lives and enemy gets faster as you collect batteries . enemy come from diffrent path so its gets harder as enemy increase
 
-[Play it in your browser](https://snaggingcobra.github.io/runner/)
+I used simple tech  the menu and help screen are HTML and CSS, and the game runs in a JavaScript canvas. There's no framework or game engine. JavaScript handles movement, chasers, collisions, and the score . The browser's audio and local storage APIs stores  your High score.
+
+[Play](https://snaggingcobra.github.io/runner/)
 
 ## Screenshots
 
-![Batti's simple title screen](menu.png)
+![Batti title screen](menu.png)
 
-![Batti collecting batteries while avoiding a chaser](gameplay.png)
+![Batti gameplay](gameplay.png)
 
 ## How to play
 
-- Move with **WASD**, the **arrow keys**, or the on-screen buttons on mobile.
-- Press **P** or **Esc** to pause.
-- Press **R** to start a new run after a game over.
-- Use the **Sound** button to turn audio on or off.
+- Move with W, A, S, D  or arrow keys or the on-screen buttons on mobile.
+- Press P or Esc to pause.
+- Press R to start a new run after a game over.
+- Use the Sound button to turn audio on or off.
 
-## How I made it
+## Technologies
+- Html 
+- CSS
+- JS
 
-I kept the tech simple: the menu and help screen are HTML and CSS, and the game runs in a JavaScript canvas. There's no framework or game engine. JavaScript handles movement, chasers, collisions, and the score; the browser's audio and local storage APIs take care of sound and your best score.
 
-## What took a few tries
+## AI usage
 
-Settling on the menu took longer than I expected. The pixel sprites have dark backgrounds, which looked out of place on the lighter designs I tried, so I kept the menu text-only and left the sprites in the game. Getting the touch controls to feel right on a small screen took some tweaking too.
+I used AI as a helping tool during development, mainly for some of the more challenging parts of the game.
+
+AI Helped work through the enemy chasing and movement logic
+assisted with implementing orbiting movement and separation between enemies so they don't all follow the exact same path.
+i have Used AI to identify and fix bugs and work through some implementation issues.
 
 ## Run it locally
 
-Open `index.html` in a browser.
+Clone the repo 
+Open index.html in a browser.
+
+
